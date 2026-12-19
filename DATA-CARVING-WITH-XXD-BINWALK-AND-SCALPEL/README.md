@@ -129,7 +129,7 @@ Activities performed include examining the forensic image using:
 - `icat`
 - `blkcat`
 
-The examination will identify actual inode, block and sector values from the command outputs.
+The examination identified the actual inode, block and sector values from the command outputs.
 
 ### Part D – Embedded File Discovery with Binwalk
 
