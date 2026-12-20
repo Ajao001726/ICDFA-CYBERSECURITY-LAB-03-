@@ -164,13 +164,36 @@ The exercise demonstrated how The Sleuth Kit can be used to examine file-system 
 ### Part D – Embedded File Discovery with Binwalk
 
 **Status: COMPLETED**
+## PART D: EMBEDDED FILE DISCOVERY USING BINWALK
 
-Activities include:
+**Tools Used:** Binwalk, Python 3, ZLIB, Linux `file`, MD5 and SHA-256.
 
-- Scanning evidence files using Binwalk.
-- Identifying embedded file structures and signatures.
-- Performing manual or automatic extraction where applicable.
-- Documenting any unavailable instructional resources or limitations.
+### Activities Performed
+- Examined `120M.7z` using Binwalk.
+- Identified embedded font files, a PNG image, JBOOT signatures and four ZLIB-compressed data streams.
+- Extracted and decompressed one ZLIB stream using Python.
+- Identified the recovered file as a PostScript Type 1 font (CMR12, version 003.002).
+- Examined the recovered font information and calculated its cryptographic hashes.
+
+**Recovered File:** `CMR12_decompressed.pfa`
+
+**File Size:** Approximately 12 KB.
+
+**MD5:** `bb0bee811b8e693f1c98f4f347cc2f8e`
+
+**SHA-256:** `04b08e4996cb7b2eb9ef6d97cde6f40f231f300fe7f832dd6cc0e2380e83c6db`
+
+### Findings
+The Binwalk examination revealed multiple embedded structures within the `120M.7z` archive, including font data, a PNG image, JBOOT-related signatures and four ZLIB-compressed streams. One ZLIB stream was successfully decompressed, producing a recognisable PostScript Type 1 font.
+
+### Key Findings
+- Successfully identified multiple embedded file signatures using Binwalk.
+- Recovered a compressed data stream using Python's ZLIB library.
+- Identified the recovered content as the CMR12 font, version 003.002.
+- Retrieved embedded font information, including its recorded creation date and creator field.
+- Calculated MD5 and SHA-256 hashes to establish the recovered file's identity.
+
+**Status: COMPLETED.**
 
 ### Part E – USB Image Preparation
 
