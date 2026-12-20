@@ -116,20 +116,50 @@ Activities performed:
 
 Metadata values were treated as recorded file information and not as independent proof of the image's history or authenticity.
 
-### Part C – Direct Data-Unit Examination with The Sleuth Kit
+### Part C – File-System Analysis and Deleted File Recovery Using The Sleuth Kit
 
 **Status: COMPLETED**
 
-Activities performed include examining the forensic image using:
+The forensic image `Ch01InChap01.dd` was examined using The Sleuth Kit (TSK) to identify its file-system structure, locate deleted files, examine file metadata and recover selected deleted files.
 
-- `img_stat`
-- `mmls`
-- `fsstat`
-- `fls`
-- `icat`
-- `blkcat`
+Activities performed:
 
-The examination identified the actual inode, block and sector values from the command outputs.
+- Examined the forensic image using `img_stat` to identify its format, size and sector size.
+- Used `mmls` to examine the partition layout. No visible partition-table entries were returned.
+- Used `fsstat` to identify and examine the FAT12 file-system structure.
+- Used `fls -r` to list allocated and deleted file entries.
+- Identified four deleted file entries, including `Billing Letter.doc`, `confirmation.txt`, `letter1.txt` and `Regrets.doc`.
+- Examined the metadata of selected deleted files using `istat`.
+- Recovered three deleted files using `icat`: `Billing Letter.doc`, `confirmation.txt` and `letter1.txt`.
+- Used `file` and `cat` to examine the recovered files and verify their contents and file types.
+- Used `blkcat` to inspect sector 237 and save its raw binary contents.
+- Calculated MD5 and SHA-256 hashes for the recovered files.
+
+**Key findings:**
+
+| Examination | Result |
+|---|---|
+| Image Type | Raw |
+| Image Size | 1,474,560 bytes |
+| File System | FAT12 |
+| Sector Size | 512 bytes |
+| Deleted Entries Identified | 4 |
+| Deleted Files Recovered | 3 |
+| Sector Examined | 237 |
+
+**Recovered files:**
+
+| Recovered File | Original Inode | File Size |
+|---|---:|---:|
+| Billing_Letter_recovered.doc | 8 | 24,064 bytes |
+| confirmation_recovered.txt | 11 | 227 bytes |
+| ETTER1_recovered.txt | 15 | 121 bytes |
+
+**Finding:**
+
+The examination successfully identified the FAT12 file system and located deleted file entries. Three selected deleted files were successfully recovered and examined. MD5 and SHA-256 hashes were calculated to document the recovered files' digital fingerprints.
+
+The exercise demonstrated how The Sleuth Kit can be used to examine file-system metadata, inspect raw storage sectors and recover deleted files for digital forensic investigation.
 
 ### Part D – Embedded File Discovery with Binwalk
 
