@@ -230,6 +230,24 @@ Activities include:
 
 
 ### Part F – Deleted File Recovery with Scalpel
+### Tools Used:
+Scalpel, Kali Linux Terminal, file, sha256sum, md5sum, zip, unzip, and image viewer.
+
+Scalpel was configured by enabling JPEG Exif and JFIF signatures in `/etc/scalpel/scalpel.conf`. The tool was then executed against the USB forensic image using the following command:
+
+```bash
+scalpel -c /etc/scalpel/scalpel.conf -o evidence/recovered/scalpel_output output/usb_extracted/120M/usb_fat_carving.001
+```
+
+Scalpel successfully recovered **17 JPEG files**, consisting of 8 Exif images and 9 JFIF images. The recovered files were examined using the `file` command, and the audit log was reviewed. All 17 images opened successfully during visual examination.
+
+MD5 and SHA-256 hashes were generated for all recovered JPEG files, producing 17 records for each hash type. The recovered files, audit log, hash records and screenshots were packaged into `Module7_Data_Carving_Evidence_MARIAM_AJAO.zip`. The archive was tested using `unzip -t`, which confirmed that there were no errors in the compressed data.
+
+Scalpel successfully recovered the JPEG files, and the supporting evidence was preserved in a verified ZIP archive. Scalpel successfully recovered 17 JPEG files from the USB forensic image: 8 Exif files and 9 JFIF files. All recovered images opened successfully, and MD5 and SHA-256 hashes were generated for each file. The audit log and screenshots were preserved, and the evidence ZIP archive passed its integrity test.
+
+**Practical Status: Completed.**
+
+Practical Status: Completed.
 
 **Status: COMPLETED**
 
