@@ -247,7 +247,6 @@ Scalpel successfully recovered the JPEG files, and the supporting evidence was p
 
 **Practical Status: Completed.**
 
-Practical Status: Completed.
 
 **Status: COMPLETED**
 
