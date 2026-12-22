@@ -164,7 +164,6 @@ The exercise demonstrated how The Sleuth Kit can be used to examine file-system 
 ### Part D – Embedded File Discovery with Binwalk
 
 **Status: COMPLETED**
-## PART D: EMBEDDED FILE DISCOVERY USING BINWALK
 
 **Tools Used:** Binwalk, Python 3, ZLIB, Linux `file`, MD5 and SHA-256.
 
@@ -195,9 +194,18 @@ The Binwalk examination revealed multiple embedded structures within the `120M.7
 
 **Status: COMPLETED.**
 
-### Part E – USB Image Preparation
+### Part E – USB Image Preparation And Examination
 
-**Status: COMPLETED**
+The USB forensic image (`usb_fat_carving.001`) was successfully extracted from `120M.7z` and examined using Kali Linux. The image was identified as a raw DOS/MBR disk image containing a FAT16 file system. Cryptographic hashes were calculated to verify its integrity against the original FTK Imager acquisition records.
+
+### Tools Used
+- 7-Zip
+- `file`
+- `stat`
+- `md5sum`
+- `sha1sum`
+- `sha256sum`
+- The Sleuth Kit (`img_stat`, `mmls`, `fsstat`)
 
 Activities include:
 
@@ -206,6 +214,20 @@ Activities include:
 - Calculating MD5 and SHA-256 hashes.
 - Examining the image using The Sleuth Kit.
 - Confirming the correct partition offset using `mmls`.
+
+**Status: COMPLETED**
+
+### Key Findings
+- **Image size:** 124,780,544 bytes (119 MiB).
+- **Image format:** Raw DOS/MBR.
+- **File system:** FAT16.
+- **Partition starting offset:** Sector 128.
+- **Sector size:** 512 bytes.
+- **Cluster size:** 2,048 bytes.
+- **MD5:** `ba4a1d0ba49f4a6667b00a3b3e85e604` — Matched.
+- **SHA-1:** `bcc2d49fd49c9521ecb1739f6542c6bf327375ef` — Matched.
+- **SHA-256:** `9bfe4b5634ade30764f0e581a4686930f7fab0472378595b789b0cdb248c91d9` — Calculated.
+
 
 ### Part F – Deleted File Recovery with Scalpel
 
